@@ -464,3 +464,64 @@ footer {
     }
 
 }
+
+/* Web Scraping Workflow */
+
+.scraping-workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.workflow-step {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.workflow-step:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.workflow-step span {
+    color: var(--primary);
+    font-family: monospace;
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+.workflow-step h3 {
+    margin: 10px 0;
+}
+
+.workflow-step p {
+    font-size: 0.85rem;
+}
+
+.workflow-arrow {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+@media (max-width: 768px) {
+
+    .scraping-workflow {
+        flex-direction: column;
+    }
+
+    .workflow-step {
+        width: 100%;
+    }
+
+    .workflow-arrow {
+        transform: rotate(90deg);
+    }
+
+}

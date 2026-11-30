@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Case de ciência de dados: classificação de transações financeiras, Random Forest e validação temporal.">
+<title>Detecção de Fraudes | John Pedro</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.fraud-chart { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 20px 0; }
+.fraud-chart canvas { max-height: 340px; }
+.fraud-table { width: 100%; border-collapse: collapse; text-align: left; }
+.fraud-table th, .fraud-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+.fraud-scroll { overflow-x: auto; }
+.fraud-controls { display: grid; gap: 14px; }
+.fraud-controls input { width: 100%; accent-color: var(--primary); }
+.fraud-meter { height: 12px; border-radius: 8px; background: var(--border); overflow: hidden; }
+.fraud-meter span { display: block; height: 100%; background: var(--primary); transition: width .2s; }
+.fraud-value { color: var(--primary); font-weight: bold; }
+.matrix { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.matrix div { padding: 20px 8px; border-radius: 8px; text-align: center; background: #1d4ed8; color: white; }
+.matrix div.error { background: #92400e; }
+.matrix div.correct { background: #166534; }
+.matrix strong { display:block; font-size:1.5rem; }
+.fraud-note { border-left: 4px solid var(--primary); padding: 12px 20px; background: var(--card); border-radius: 8px; }
+.fraud-timeline { display:flex; gap:4px; height:18px; margin:20px 0; }
+.fraud-timeline span { border-radius:4px; }
+@media(max-width:600px) { .fraud-chart { padding:10px; } .fraud-table th,.fraud-table td { padding:8px; font-size:.85rem; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<header><nav class="container"><a href="../index.html" class="logo">JP.dev</a><div class="nav-links"><a href="../index.html#inicio">Início</a><a href="../index.html#sobre">Sobre</a><a href="../index.html#projetos">Projetos</a><a href="../index.html#contato">Contato</a></div></nav></header>
+<main class="container project-page">
+<section class="project-hero">
+<a href="../index.html#projetos" class="back-link">← Voltar aos projetos</a>
+<div class="category">Ciência de Dados | Machine Learning</div>
+<h1>Detecção de fraudes financeiras</h1>
+<p class="project-intro">Case técnico de classificação binária de transações financeiras, com análise exploratória, comparação de modelos, ajuste do limiar de decisão e avaliação temporal.</p>
+<div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Matplotlib</span><span>Random Forest</span></div>
+</section>
+<section class="project-section"><h2 class="section-title">Contexto e objetivo</h2><p>Identificar transações potencialmente fraudulentas a partir do histórico de 2025 e produzir previsões para janeiro de 2026. O desafio envolve classes desbalanceadas e o equilíbrio entre alertas indevidos e fraudes não identificadas.</p>
+<div class="info-grid"><div class="info-card"><h3>523.525</h3><p>Transações históricas</p></div><div class="info-card"><h3>20.485</h3><p>Fraudes rotuladas no histórico</p></div><div class="info-card"><h3>3,91%</h3><p>Taxa histórica de fraude</p></div><div class="info-card"><h3>44.451</h3><p>Previsões em janeiro</p></div></div></section>
+<section class="project-section"><h2 class="section-title">Análise exploratória</h2><p>A análise investigou a distribuição das classes, padrões temporais, dispositivos, valores, estabelecimentos e qualidade dos registros. Não foram encontrados registros duplicados na verificação realizada.</p>
+<div class="fraud-chart"><h3>Taxa mensal de fraude em 2025 (%)</h3><canvas id="monthly" role="img" aria-label="Taxa de fraude entre janeiro e novembro de 3,67 a 3,99 por cento, subindo para 5,42 em dezembro"></canvas><p>De janeiro a novembro, a taxa permaneceu entre 3,67% e 3,99%; em dezembro atingiu 5,42%.</p></div>
+<div class="fraud-chart"><h3>Fraude por reconhecimento do dispositivo (%)</h3><canvas id="device" role="img" aria-label="Dispositivo conhecido 2,13%; novo 12,90%"></canvas><p>Dispositivos novos apresentaram taxa de fraude cerca de seis vezes maior no conjunto estudado.</p></div>
+<div class="fraud-chart"><h3>Fraude por faixa de valor (%)</h3><canvas id="amount" role="img" aria-label="Maiores taxas entre 20 e 40 unidades monetárias"></canvas><p>A relação entre valor da transação e fraude mostrou-se não linear: as maiores taxas apareceram nas faixas entre 20 e 40.</p></div>
+<div class="fraud-chart"><h3>Fraude por tipo de estabelecimento (%)</h3><canvas id="merchant" role="img" aria-label="Combustíveis 7,55%; alimentação 6,63%; e-commerce 3,12%; varejo 2,51%; supermercado 2,37%; farmácia 2,33%"></canvas></div>
+</section>
+<section class="project-section"><h2 class="section-title">Preparação e modelagem</h2><div class="projects-grid"><article class="project-card"><h3>Engenharia de atributos</h3><p>Extração da hora da transação e seleção de nove variáveis, incluindo valor, score interno, temperatura, reconhecimento e tipo de dispositivo, estabelecimento e cidade.</p></article><article class="project-card"><h3>Pipeline de pré-processamento</h3><p>ColumnTransformer com StandardScaler nas variáveis numéricas, OneHotEncoder nas categóricas e passagem direta da variável booleana. Integração ao estimador via Pipeline.</p></article><article class="project-card"><h3>Modelo de referência</h3><p>Regressão Logística para estabelecer uma referência inicial em classificação binária.</p></article><article class="project-card"><h3>Random Forest</h3><p>Modelo com 100 árvores, profundidade máxima de 12 e mínimo de 10 amostras por folha, com semente fixa para reprodutibilidade.</p></article></div></section>
+<section class="project-section"><h2 class="section-title">Comparação de modelos</h2><p>Divisão aleatória estratificada de 80% para treino e 20% para teste. Métricas referentes à classe fraude, com limiar de 0,5.</p><div class="fraud-scroll"><table class="fraud-table"><thead><tr><th>Métrica</th><th>Regressão Logística</th><th>Random Forest</th></tr></thead><tbody><tr><td>Precision</td><td>48,59%</td><td>75,42%</td></tr><tr><td>Recall</td><td>7,57%</td><td>37,22%</td></tr><tr><td>F1-score</td><td>13,09%</td><td>49,84%</td></tr></tbody></table></div><p>O Random Forest apresentou melhor desempenho na classe minoritária. A acurácia isolada não é suficiente para avaliar um problema desbalanceado.</p></section>
+<section class="project-section"><h2 class="section-title">Validação temporal</h2><p>Para aproximar a avaliação de um cenário futuro, o modelo foi treinado em janeiro–outubro, validado em novembro e testado em dezembro de 2025.</p><div class="fraud-timeline" aria-hidden="true"><span style="flex:436034;background:#2563eb"></span><span style="flex:43040;background:#16a34a"></span><span style="flex:44451;background:#d97706"></span></div><div class="info-grid"><div class="info-card"><h3>436.034</h3><p>Treinamento · jan–out</p></div><div class="info-card"><h3>43.040</h3><p>Validação · nov</p></div><div class="info-card"><h3>44.451</h3><p>Teste · dez</p></div></div></section>
+<section class="project-section"><h2 class="section-title">Explore o ajuste do threshold</h2><p>Experimente os seis limiares avaliados em novembro. O painel reproduz as métricas registradas no notebook; não executa o modelo em tempo real.</p><div class="fraud-chart fraud-controls"><label for="threshold">Threshold: <output id="thresholdValue" class="fraud-value">0,3</output></label><input type="range" id="threshold" min="1" max="6" step="1" value="3"><div><label>Precision: <span id="precisionValue" class="fraud-value">65,23%</span></label><div class="fraud-meter"><span id="precisionBar" style="width:65.23%"></span></div></div><div><label>Recall: <span id="recallValue" class="fraud-value">56,39%</span></label><div class="fraud-meter"><span id="recallBar" style="width:56.39%"></span></div></div><div><label>F1-score: <span id="f1Value" class="fraud-value">60,49%</span></label><div class="fraud-meter"><span id="f1Bar" style="width:60.49%"></span></div></div><div class="projects-grid"><div class="info-card"><h3 id="fp">475</h3><p>Falsos positivos</p></div><div class="info-card"><h3 id="fn">689</h3><p>Falsos negativos</p></div></div><p id="thresholdNote" aria-live="polite">Limiar escolhido: maior F1-score entre os valores avaliados na validação.</p></div></section>
+<section class="project-section"><h2 class="section-title">Resultados do teste temporal</h2><p>Random Forest com threshold de 0,3, avaliado em dezembro, conjunto separado da seleção do limiar.</p><div class="info-grid"><div class="info-card"><h3>0,9145</h3><p>ROC-AUC</p></div><div class="info-card"><h3>73,0%</h3><p>Precision</p></div><div class="info-card"><h3>44,5%</h3><p>Recall</p></div><div class="info-card"><h3>0,5957</h3><p>Average Precision</p></div></div><div class="fraud-chart"><h3>Matriz de confusão</h3><p>Classes reais nas linhas e previstas nas colunas; ordem: legítima, fraude.</p><div class="matrix"><div><strong>41.643</strong>Verdadeiros negativos</div><div class="error"><strong>397</strong>Falsos positivos</div><div class="error"><strong>1.338</strong>Falsos negativos</div><div class="correct"><strong>1.073</strong>Verdadeiros positivos</div></div></div><p>Apesar da capacidade de discriminação, o modelo não identificou 1.338 das 2.411 fraudes rotuladas em dezembro. A escolha do limiar deve considerar os custos operacionais dos erros e possíveis mudanças na distribuição dos dados.</p></section>
+<section class="project-section"><h2 class="section-title">Previsões para janeiro de 2026</h2><p>Após a avaliação, o pipeline final foi treinado novamente com todo o histórico de 2025 e aplicado à base de janeiro, mantendo o threshold de 0,3.</p><div class="fraud-chart"><canvas id="predictions" role="img" aria-label="43.045 transações não sinalizadas e 1.406 sinalizadas"></canvas><p>Foram sinalizadas 1.406 de 44.451 transações (3,16%). O notebook exporta um CSV com as classes previstas e as probabilidades estimadas.</p></div><div class="fraud-note"><strong>Limitação:</strong> as previsões de janeiro não representam fraudes confirmadas; não há rótulos de janeiro disponíveis no notebook para calcular desempenho nesse período.</div></section>
+<section class="project-section"><h2 class="section-title">Considerações finais</h2><p>O case demonstra análise exploratória, engenharia de atributos, pipelines de machine learning, avaliação de classes desbalanceadas e validação temporal. Como evolução, seria possível investigar a mudança de distribuição observada em dezembro, calibrar probabilidades e definir limiares orientados a custos.</p><p>Esta apresentação reúne resultados agregados do case; os registros individuais, arquivos originais e notebook não são disponibilizados nesta página.</p><a href="../index.html#projetos" class="btn secondary">← Explorar outros projetos</a></section>
+</main><footer><p>© <span id="year"></span> John Pedro.</p></footer>
+<script src="../js/script.js"></script>
+<script>
+const metrics = [[34.33,98.86,50.96,2988,18],[45.87,83.99,59.33,1566,253],[65.23,56.39,60.49,475,689],[69.12,48.73,57.16,344,810],[72.97,35.89,48.11,210,1013],[76.25,11.58,20.11,57,1397]];
+const slider = document.getElementById('threshold');
+const fmt = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function updateThreshold(){const i=Number(slider.value)-1;const m=metrics[i];document.getElementById('thresholdValue').textContent=((i+1)/10).toLocaleString('pt-BR');['precision','recall','f1'].forEach((k,j)=>{document.getElementById(k+'Value').textContent=fmt.format(m[j])+'%';document.getElementById(k+'Bar').style.width=m[j]+'%';});document.getElementById('fp').textContent=m[3].toLocaleString('pt-BR');document.getElementById('fn').textContent=m[4].toLocaleString('pt-BR');document.getElementById('thresholdNote').textContent=i===2?'Limiar escolhido: maior F1-score entre os valores avaliados na validação.':'Métricas observadas na validação de novembro.';}
+slider.addEventListener('input',updateThreshold);updateThreshold();
+window.addEventListener('DOMContentLoaded',()=>{
+if(typeof Chart==='undefined'){document.querySelectorAll('.fraud-chart canvas').forEach(c=>{const p=document.createElement('p');p.textContent=c.getAttribute('aria-label');c.replaceWith(p);});return;}
+Chart.defaults.color='#94a3b8';Chart.defaults.borderColor='#334155';
+function plot(id,type,labels,values,extra={}){new Chart(document.getElementById(id),{type,data:{labels,datasets:[{label:'Taxa de fraude (%)',data:values,borderColor:'#38bdf8',backgroundColor:'#38bdf8aa',tension:.15,pointRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}},...extra}});}
+plot('monthly','line',['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],[3.731192,3.695035,3.802307,3.820768,3.695124,3.818976,3.987496,3.714453,3.747502,3.807232,3.671004,5.423950]);
+plot('device','bar',['Conhecido','Novo'],[2.126383,12.898953]);
+plot('amount','bar',['Até 10','10–20','20–30','30–40','40–50','50–100','100–200','Acima de 200'],[.700506,3.744916,6.400162,6.381678,5.206594,2.816664,.453959,.014886]);
+plot('merchant','bar',['Combustíveis','Alimentação','E-commerce','Varejo','Supermercado','Farmácia'],[7.547495,6.629090,3.124792,2.506498,2.374670,2.325493],{indexAxis:'y',scales:{x:{beginAtZero:true}}});
+new Chart(document.getElementById('predictions'),{type:'doughnut',data:{labels:['Não sinalizadas','Sinalizadas'],datasets:[{data:[43045,1406],backgroundColor:['#2563eb','#f59e0b'],borderWidth:0}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+});
+</script>
+</body>
+</html>
