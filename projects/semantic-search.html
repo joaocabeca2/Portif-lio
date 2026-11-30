@@ -1,39 +1,885 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Python hybrid PDF search with LangChain, Sentence Transformers, LanceDB and Gemini.">
-<title>Hybrid PDF Search | John Pedro</title>
-<link rel="stylesheet" href="../css/style.css">
-<style>
-.pipeline-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.pipeline-step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}.pipeline-step small{color:var(--primary);font-family:monospace}.pipeline-step h3{margin-top:8px}.pipeline-step p{font-size:.9rem}.demo{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:20px}.demo input{width:100%;padding:14px;background:var(--background);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit}.demo button{cursor:pointer;font:inherit;margin:8px 5px 8px 0}.demo button[aria-pressed=true]{background:var(--primary);color:var(--background)}.demo-result{border:1px solid var(--border);border-radius:8px;padding:16px;margin-top:12px;background:var(--background)}.demo-result small{color:var(--primary)}.demo-note{font-size:.85rem}.demo-context{font-size:.9rem;border-left:2px solid var(--primary);padding-left:12px}.notice{border-left:4px solid var(--primary);padding:20px;background:var(--card);border-radius:8px;margin:20px 0}.demo :focus-visible{outline:2px solid var(--primary);outline-offset:3px}@media(max-width:768px){.pipeline-grid{grid-template-columns:1fr}.demo{padding:14px}}
-</style>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Hybrid search, semantic retrieval, vector databases
+        and LLM-assisted document analysis based on professional
+        experience at the Brazilian Federal Court of Accounts.">
+
+    <title>Hybrid Search & AI | John Pedro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .pipeline-step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .pipeline-step:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .pipeline-step small {
+            color: var(--primary);
+            font-family: monospace;
+        }
+
+        .pipeline-step h3 {
+            margin-top: 8px;
+        }
+
+        .pipeline-step p {
+            font-size: 0.9rem;
+        }
+
+        .notice {
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            padding: 24px;
+            background: var(--card);
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .notice h3 {
+            color: var(--primary);
+        }
+
+        .experience-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin: 25px 0;
+        }
+
+        .experience-period {
+            color: var(--primary);
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .repository-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 20px;
+        }
+
+        .repository-card h3 {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .pipeline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
 </head>
+
 <body>
-<header><nav class="container"><a href="../index.html" class="logo">JP.dev</a><div class="nav-links"><a href="../index.html#inicio">Home</a><a href="../index.html#sobre">About</a><a href="../index.html#projetos">Projects</a><a href="../index.html#contato">Contact</a></div></nav></header>
-<main class="container project-page">
-<section class="project-hero"><a href="../index.html#projetos" class="back-link">← Back to projects</a><div class="category">Artificial Intelligence | Information Retrieval</div><h1>Hybrid Search Engine for PDF Documents</h1><h2>Semantic retrieval, lexical search and LLM-assisted analysis</h2><p class="project-intro">A Python prototype for finding relevant passages in PDF documents by combining semantic and textual retrieval, expanding the surrounding context and applying language-model analysis.</p><div class="tags"><span>Python</span><span>LangChain</span><span>LanceDB</span><span>Sentence Transformers</span><span>Gemini</span><span>Pandas</span></div><div class="buttons"><a class="btn" href="https://github.com/joaocabeca2/hybrid_search_pdfs" target="_blank" rel="noopener noreferrer">View source code ↗</a></div></section>
-<aside class="notice"><h3>Professional context &amp; confidentiality</h3><p>I built this independent learning project using techniques related to my document-analysis experience at Brazil's Federal Court of Accounts (TCU). The public repository is a personal prototype, not the institutional implementation. No internal documents, restricted datasets or institutional results are presented here.</p></aside>
-<section class="project-section"><h2 class="section-title">Project Overview</h2><p>Finding information in long documents can be difficult when the wording of a question differs from the wording of the source. This prototype combines vector-based retrieval and full-text search to address that challenge. The repository describes an academic paper on Brazilian data protection law (LGPD) and AI ethics, co-authored with two classmates at the University of Brasília, as the original learning example.</p><p>The public Python script implements a configurable PDF-processing workflow and sends retrieved passages to Gemini to assess whether they address the query.</p></section>
-<section class="project-section"><h2 class="section-title">Technical Architecture</h2><p>The following workflow summarizes the implementation in the public Python script.</p><div class="pipeline-grid">
-<div class="pipeline-step"><small>01 · INGEST</small><h3>PDF loading</h3><p>Extract document text with PyPDFLoader.</p></div>
-<div class="pipeline-step"><small>02 · CHUNK</small><h3>Text segmentation</h3><p>Split into 400-character chunks, with no overlap, using RecursiveCharacterTextSplitter.</p></div>
-<div class="pipeline-step"><small>03 · EMBED</small><h3>Vector representations</h3><p>Use Sentence Transformers all-MiniLM-L6-v2 through HuggingFace embeddings.</p></div>
-<div class="pipeline-step"><small>04 · INDEX</small><h3>LanceDB</h3><p>Store chunks and vectors and create a full-text search index.</p></div>
-<div class="pipeline-step"><small>05 · RETRIEVE</small><h3>Hybrid search</h3><p>Combine vector similarity with full-text retrieval.</p></div>
-<div class="pipeline-step"><small>06 · RANK</small><h3>Reranking</h3><p>Apply LinearCombinationReranker with weight 0.5 and retrieve four matches.</p></div>
-<div class="pipeline-step"><small>07 · EXPAND</small><h3>Context expansion</h3><p>Include adjacent chunks when available to provide additional context.</p></div>
-<div class="pipeline-step"><small>08 · ANALYZE</small><h3>Gemini 1.5 Flash</h3><p>Assess whether each retrieved passage addresses the question.</p></div>
-<div class="pipeline-step"><small>09 · STRUCTURE</small><h3>Results</h3><p>Organize passages and model responses in a Pandas DataFrame.</p></div>
-</div></section>
-<section class="project-section"><h2 class="section-title">Interactive Retrieval Demo</h2><p>Explore the difference between exact word matching and concept matching with fictional passages about privacy and AI ethics.</p><div class="demo"><label for="query">Search query</label><input type="search" id="query" value="personal information protection"><div><button class="btn secondary" id="lex" aria-pressed="false">Keyword search</button><button class="btn secondary" id="hyb" aria-pressed="true">Simulated hybrid search</button></div><div><button class="btn secondary example" data-q="personal information protection">Privacy</button><button class="btn secondary example" data-q="algorithmic discrimination">Fairness</button><button class="btn secondary example" data-q="explain automated decisions">Transparency</button></div><p id="count" aria-live="polite"></p><div id="results"></div><p class="demo-note">Illustrative browser demo only. All passages are fictional. Concept matching uses predefined associations rather than embeddings; no live LanceDB, Gemini or Python execution is performed. Scores are illustrative token-match counts, not model confidence.</p></div></section>
-<section class="project-section"><h2 class="section-title">My Contribution</h2><div class="projects-grid"><article class="project-card"><h3>Document processing</h3><p>Build a PDF ingestion and chunking workflow.</p></article><article class="project-card"><h3>Hybrid retrieval</h3><p>Combine vector and full-text search with relevance reranking.</p></article><article class="project-card"><h3>Context engineering</h3><p>Expand retrieved passages using neighboring chunks.</p></article><article class="project-card"><h3>LLM integration</h3><p>Use Gemini for passage-level relevance analysis and structure responses with Pandas.</p></article></div></section>
-<section class="project-section"><h2 class="section-title">Business Applications</h2><p>Similar approaches can be adapted to searchable document collections, knowledge bases, policy research and retrieval-augmented generation (RAG) workflows. These are potential applications, not measured outcomes of this prototype.</p><div class="tags"><span>Document Search</span><span>Knowledge Retrieval</span><span>RAG Pipelines</span><span>Python Automation</span><span>LLM Integration</span></div><div class="buttons"><a class="btn" href="https://github.com/joaocabeca2/hybrid_search_pdfs" target="_blank" rel="noopener noreferrer">Explore GitHub repository ↗</a><a class="btn secondary" href="../index.html#projetos">Back to projects</a></div></section>
-</main><footer><p>© <span id="year"></span> John Pedro.</p></footer><script src="../js/script.js"></script>
-<script>
-const passages=[{title:'Data privacy',text:'Organizations should safeguard identifying records and restrict unauthorized access.',concepts:'personal information protection privacy security data',context:'Example context: collection and retention policies should be defined before processing.'},{title:'Fair treatment',text:'Automated systems should be evaluated for unequal outcomes across groups.',concepts:'algorithmic discrimination fairness bias equality',context:'Example context: evaluation may include comparisons of outcomes across groups.'},{title:'Decision transparency',text:'People should receive understandable reasons for consequential machine-generated recommendations.',concepts:'explain automated decisions transparency explainability',context:'Example context: documentation can support review of automated recommendations.'},{title:'Accountability',text:'Teams should document responsibilities and review the operation of intelligent systems.',concepts:'audit governance accountability oversight responsibility',context:'Example context: a review process can identify who is responsible for corrective actions.'}];
-const input=document.getElementById('query'),results=document.getElementById('results'),lex=document.getElementById('lex'),hyb=document.getElementById('hyb');let mode='hybrid';const words=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
-function search(){const query=[...new Set(words(input.value))].filter(w=>w.length>2);const ranked=query.length?passages.map(p=>{const exact=new Set(words(p.title+' '+p.text));const concepts=new Set(words(p.concepts));return {...p,score:query.reduce((n,w)=>n+(exact.has(w)?1:mode==='hybrid'&&concepts.has(w)?1:0),0)}}).filter(p=>p.score>0).sort((a,b)=>b.score-a.score).slice(0,4):[];results.replaceChildren();document.getElementById('count').textContent=query.length?`${ranked.length} matching passages`:'Enter a search query.';ranked.forEach((p,i)=>{const card=document.createElement('article');card.className='demo-result';const rank=document.createElement('small');rank.textContent=`Result ${i+1} · ${p.score} matched terms/concepts`;const title=document.createElement('h3');title.textContent=p.title;const text=document.createElement('p');text.textContent=p.text;const context=document.createElement('p');context.className='demo-context';context.textContent=p.context;card.append(rank,title,text,context);results.append(card)})}
-function setMode(m){mode=m;lex.setAttribute('aria-pressed',String(m==='keyword'));hyb.setAttribute('aria-pressed',String(m==='hybrid'));search()}lex.onclick=()=>setMode('keyword');hyb.onclick=()=>setMode('hybrid');input.addEventListener('input',search);document.querySelectorAll('.example').forEach(b=>b.onclick=()=>{input.value=b.dataset.q;search()});search();
-</script></body></html>
+
+    <header>
+
+        <nav class="container">
+
+            <a href="../index.html" class="logo">
+                JP.dev
+            </a>
+
+            <div class="nav-links">
+
+                <a href="../index.html#inicio">Home</a>
+                <a href="../index.html#sobre">About</a>
+                <a href="../index.html#projetos">Projects</a>
+                <a href="../index.html#contato">Contact</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="container project-page">
+
+        <!-- Project introduction -->
+
+        <section class="project-hero">
+
+            <a href="../index.html#projetos" class="back-link">
+                ← Back to projects
+            </a>
+
+            <div class="category">
+                Artificial Intelligence | NLP | Professional Experience
+            </div>
+
+            <h1>
+                Hybrid Search & Intelligent Document Analysis
+            </h1>
+
+            <h2>
+                Semantic Search, Vector Databases and LLM Integration
+            </h2>
+
+            <p class="project-intro">
+
+                Development of intelligent information retrieval
+                solutions combining semantic similarity,
+                full-text search, relevance reranking and
+                large language models to support automated
+                document analysis.
+
+            </p>
+
+            <div class="tags">
+
+                <span>Python</span>
+                <span>LangChain</span>
+                <span>LanceDB</span>
+                <span>Sentence Transformers</span>
+                <span>OpenAI API</span>
+                <span>Gemini</span>
+                <span>SQL</span>
+                <span>NLP</span>
+                <span>RAG</span>
+
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn"
+                    href="https://github.com/joaocabeca2/hybrid_search_pdfs"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    View public implementation ↗
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Professional experience -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Professional Experience
+            </h2>
+
+            <div class="experience-card">
+
+                <span class="category">
+                    Brazilian Federal Court of Accounts
+                </span>
+
+                <h3>Tribunal de Contas da União (TCU)</h3>
+
+                <p class="experience-period">
+                    April 2024 — April 2026
+                </p>
+
+                <p>
+
+                    During my internship at the Brazilian
+                    Federal Court of Accounts (TCU), I worked
+                    on the development of automated information
+                    retrieval and document analysis solutions
+                    to support public procurement analysis
+                    and continuous auditing activities.
+
+                </p>
+
+                <p>
+
+                    My work involved applying natural language
+                    processing, embedding models, vector
+                    databases and large language models to
+                    identify relevant information within
+                    large collections of textual data.
+
+                </p>
+
+                <p>
+
+                    These techniques were combined with Python
+                    automation, database integration and data
+                    processing workflows to support
+                    information discovery and technical analysis.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Confidentiality -->
+
+        <aside class="notice">
+
+            <h3>🔒 Institutional Confidentiality</h3>
+
+            <p>
+
+                The original institutional implementation,
+                internal documents, restricted datasets
+                and project-specific results are not publicly
+                available through this portfolio.
+
+            </p>
+
+            <p>
+
+                The public GitHub repository presented on this
+                page is an independent implementation based on
+                the same technical concepts and information
+                retrieval approaches applied during my
+                professional experience at TCU.
+
+            </p>
+
+        </aside>
+
+        <!-- Business challenge -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Business Challenge
+            </h2>
+
+            <p>
+
+                Organizations frequently work with large
+                volumes of unstructured textual information,
+                making manual document analysis repetitive
+                and time-consuming.
+
+            </p>
+
+            <p>
+
+                Traditional keyword-based search can fail
+                to identify relevant documents when similar
+                concepts are expressed using different words,
+                descriptions or technical terminology.
+
+            </p>
+
+            <p>
+
+                Hybrid search addresses this limitation by
+                combining semantic similarity and lexical
+                retrieval, allowing documents to be ranked
+                according to their relevance to a search query.
+
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <h3>Unstructured Data</h3>
+
+                    <p>
+
+                        Extract and organize relevant information
+                        from extensive document collections.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>Vocabulary Differences</h3>
+
+                    <p>
+
+                        Identify related concepts even when
+                        documents use different terminology.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>Information Relevance</h3>
+
+                    <p>
+
+                        Prioritize relevant documents through
+                        similarity scoring and reranking.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>Process Automation</h3>
+
+                    <p>
+
+                        Reduce repetitive manual searches
+                        through automated retrieval workflows.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Public implementation -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Public Implementation
+            </h2>
+
+            <p>
+
+                To demonstrate the technical concepts used
+                during my professional experience, I developed
+                an independent hybrid search engine for
+                PDF documents.
+
+            </p>
+
+            <p>
+
+                The original example uses an academic research
+                paper on Brazilian data protection law (LGPD)
+                and artificial intelligence ethics, co-authored
+                with two classmates at the University of Brasília.
+
+            </p>
+
+            <p>
+
+                The implementation combines document processing,
+                vector embeddings, full-text search, reranking,
+                context expansion and LLM-assisted relevance
+                analysis in a Python pipeline.
+
+            </p>
+
+            <div class="repository-card">
+
+                <span class="category">
+                    Public GitHub Repository
+                </span>
+
+                <h3>hybrid_search_pdfs</h3>
+
+                <p>
+
+                    Hybrid information retrieval for PDF
+                    documents using LangChain, Sentence
+                    Transformers, LanceDB and Gemini.
+
+                </p>
+
+                <div class="tags">
+
+                    <span>Python</span>
+                    <span>Hybrid Search</span>
+                    <span>Vector Databases</span>
+                    <span>LLM Integration</span>
+                    <span>Document Processing</span>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a class="btn"
+                        href="https://github.com/joaocabeca2/hybrid_search_pdfs"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        View source code ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Technical architecture -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Technical Architecture
+            </h2>
+
+            <p>
+
+                The following workflow represents the
+                implementation available in the public
+                GitHub repository, rather than the
+                confidential institutional infrastructure.
+
+            </p>
+
+            <div class="pipeline-grid">
+
+                <div class="pipeline-step">
+
+                    <small>01 · INGEST</small>
+
+                    <h3>PDF Loading</h3>
+
+                    <p>
+
+                        Extract textual content from PDF
+                        documents using PyPDFLoader.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>02 · CHUNK</small>
+
+                    <h3>Text Segmentation</h3>
+
+                    <p>
+
+                        Split documents into 400-character
+                        chunks using
+                        RecursiveCharacterTextSplitter.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>03 · EMBED</small>
+
+                    <h3>Vector Representations</h3>
+
+                    <p>
+
+                        Generate embeddings using the
+                        all-MiniLM-L6-v2 Sentence
+                        Transformers model.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>04 · INDEX</small>
+
+                    <h3>Vector Database</h3>
+
+                    <p>
+
+                        Store document chunks and embeddings
+                        in LanceDB and create a full-text
+                        search index.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>05 · RETRIEVE</small>
+
+                    <h3>Hybrid Search</h3>
+
+                    <p>
+
+                        Combine vector similarity and
+                        full-text search to retrieve
+                        relevant document passages.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>06 · RANK</small>
+
+                    <h3>Relevance Reranking</h3>
+
+                    <p>
+
+                        Apply LinearCombinationReranker
+                        with a configured weight of 0.5
+                        and retrieve the top four results.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>07 · EXPAND</small>
+
+                    <h3>Context Expansion</h3>
+
+                    <p>
+
+                        Include neighboring document chunks
+                        when available to provide
+                        additional context.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>08 · ANALYZE</small>
+
+                    <h3>LLM-Assisted Analysis</h3>
+
+                    <p>
+
+                        Use Gemini 1.5 Flash to assess
+                        whether the retrieved passages
+                        address the search query.
+
+                    </p>
+
+                </div>
+
+                <div class="pipeline-step">
+
+                    <small>09 · STRUCTURE</small>
+
+                    <h3>Structured Results</h3>
+
+                    <p>
+
+                        Organize the retrieved information
+                        and model responses using
+                        Pandas DataFrames.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- My contribution -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                My Contribution
+            </h2>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Natural Language Processing
+                    </span>
+
+                    <h3>Document Processing</h3>
+
+                    <p>
+
+                        Developed automated routines for
+                        text extraction, preprocessing
+                        and document segmentation.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Artificial Intelligence
+                    </span>
+
+                    <h3>Embedding Generation</h3>
+
+                    <p>
+
+                        Applied embedding models to
+                        represent textual information
+                        as numerical vectors.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Information Retrieval
+                    </span>
+
+                    <h3>Hybrid Search</h3>
+
+                    <p>
+
+                        Combined semantic and lexical
+                        retrieval techniques with
+                        relevance-based reranking.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Vector Databases
+                    </span>
+
+                    <h3>Vector Storage</h3>
+
+                    <p>
+
+                        Worked with vector databases
+                        for document indexing and
+                        similarity-based retrieval.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Large Language Models
+                    </span>
+
+                    <h3>LLM Integration</h3>
+
+                    <p>
+
+                        Integrated language model APIs
+                        into automated document
+                        analysis workflows.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <span class="category">
+                        Data Engineering
+                    </span>
+
+                    <h3>Database Integration</h3>
+
+                    <p>
+
+                        Developed Python routines and
+                        SQL queries for data extraction,
+                        transformation and integration.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Technologies -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Technologies Used
+            </h2>
+
+            <h3>Professional Experience</h3>
+
+            <div class="tags">
+
+                <span>Python</span>
+                <span>LangChain</span>
+                <span>LanceDB</span>
+                <span>OpenAI API</span>
+                <span>Sentence Transformers</span>
+                <span>Oracle Database</span>
+                <span>SQL</span>
+                <span>Pandas</span>
+                <span>Git</span>
+
+            </div>
+
+            <br>
+
+            <h3>Public Implementation</h3>
+
+            <div class="tags">
+
+                <span>Python</span>
+                <span>LangChain</span>
+                <span>PyPDFLoader</span>
+                <span>LanceDB</span>
+                <span>Hugging Face</span>
+                <span>Sentence Transformers</span>
+                <span>Gemini</span>
+                <span>Pandas</span>
+
+            </div>
+
+        </section>
+
+        <!-- Business applications -->
+
+        <section class="project-section">
+
+            <h2 class="section-title">
+                Business Applications
+            </h2>
+
+            <p>
+
+                Similar information retrieval techniques
+                can be adapted to different business
+                requirements involving large document
+                collections and unstructured data.
+
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <h3>Intelligent Document Search</h3>
+
+                    <p>
+
+                        Custom search engines for PDF
+                        files, reports, contracts and
+                        internal documentation.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>RAG Applications</h3>
+
+                    <p>
+
+                        Document retrieval pipelines
+                        for AI assistants and
+                        knowledge-based applications.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>Document Automation</h3>
+
+                    <p>
+
+                        Automated extraction, classification
+                        and analysis of textual information.
+
+                    </p>
+
+                </article>
+
+                <article class="project-card">
+
+                    <h3>Knowledge Management</h3>
+
+                    <p>
+
+                        Semantic retrieval solutions for
+                        enterprise knowledge bases and
+                        document collections.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Navigation -->
+
+        <section class="project-section">
+
+            <div class="buttons">
+
+                <a class="btn"
+                    href="https://github.com/joaocabeca2/hybrid_search_pdfs"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Explore GitHub repository ↗
+
+                </a>
+
+                <a class="btn secondary"
+                    href="../index.html#projetos">
+
+                    ← Back to projects
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>© <span id="year"></span> John Pedro.</p>
+
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
