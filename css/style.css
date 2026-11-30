@@ -338,3 +338,129 @@ footer {
     transform: translateY(-5px);
     border-color: var(--primary);
 }
+
+.confidentiality-notice {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 10px 0 0;
+}
+
+.confidentiality-notice h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.topology-image-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.topology-image-card img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.image-caption {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+
+/* SHARC — Confidencialidade */
+
+.confidentiality-notice {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.confidentiality-notice h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.confidentiality-notice p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 10px 0;
+}
+
+/* SHARC — Topologia */
+
+.topology-image-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+.topology-image-card a {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.topology-image-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.topology-image-card img:hover {
+    transform: scale(1.02);
+}
+
+.image-caption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* SHARC — Apresentação */
+
+.project-hero h2 {
+    color: var(--primary);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    margin-bottom: 20px;
+}
+
+.project-link .project-card {
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+
+    .topology-image-card {
+        padding: 10px;
+    }
+
+    .confidentiality-notice {
+        padding: 20px;
+    }
+
+    .image-caption {
+        font-size: 0.85rem;
+    }
+
+}
