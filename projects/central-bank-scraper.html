@@ -1,274 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Central Bank of Brazil agenda collection with Python and structured Gemini extraction. A case study with caching, validation, recovery and 608 meetings in a partial CSV.">
     <title>Central Bank Agenda Scraper | John Pedro</title>
-
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/central-bank-scraper.css">
 </head>
-
 <body>
-
     <header>
-        <nav class="container">
-
+        <nav class="container" aria-label="Main navigation">
             <a href="../index.html" class="logo">JP.dev</a>
-
             <div class="nav-links">
                 <a href="../index.html#inicio">Home</a>
                 <a href="../index.html#sobre">About</a>
                 <a href="../index.html#projetos">Projects</a>
                 <a href="../index.html#contato">Contact</a>
             </div>
-
         </nav>
     </header>
 
-    <main class="container project-page">
-
+    <main class="container project-page scraper-page">
         <section class="project-hero">
-
-            <a href="../index.html#projetos" class="back-link">
-                ← Back to projects
-            </a>
-
-            <div class="category">
-                Web Scraping | Data Automation
-            </div>
-
+            <a href="../index.html#projetos" class="back-link">Back to projects</a>
+            <div class="category">Data Engineering | AI Automation</div>
             <h1>Central Bank Agenda Scraper</h1>
-
-            <h2>Automated Public Data Extraction</h2>
-
+            <h2>From public agendas to structured meeting records</h2>
             <p class="project-intro">
-                A Python project focused on automated extraction
-                of publicly available agenda information from
-                the Central Bank of Brazil.
+                A Python pipeline that queries the Central Bank of Brazil's public agenda API, processes HTML descriptions and uses Gemini to extract meeting records for CSV export.
             </p>
-
             <div class="tags">
-                <span>Python</span>
-                <span>Web Scraping</span>
-                <span>Data Extraction</span>
-                <span>Automation</span>
+                <span>Python</span><span>Requests</span><span>Gemini</span>
+                <span>Pydantic</span><span>Asyncio</span><span>CSV</span>
             </div>
-
             <div class="buttons">
-
-                <a
-                    href="https://github.com/joaocabeca2/agenda-presidente-banco-central-webscrapping"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn">
-
-                    View source code ↗
-
-                </a>
-
+                <a href="#resultados" class="btn">Explore the results</a>
+                <a href="https://github.com/joaocabeca2/agenda-presidente-banco-central-webscrapping"
+                   target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub repository</a>
             </div>
-
         </section>
 
-        <section class="project-section">
-
-            <h2 class="section-title">Project Overview</h2>
-
+        <section class="project-section" id="resultados" aria-labelledby="resultados-titulo">
+            <h2 class="section-title" id="resultados-titulo">Run results</h2>
             <p>
-                Public institutions provide valuable information
-                through their websites. However, manually
-                collecting this information can be repetitive
-                and time-consuming.
+                The collection was configured for Roberto Campos Neto's agenda from
+                <time datetime="2023-02-28">February 28, 2023</time> to
+                <time datetime="2024-06-28">June 28, 2024</time>. The partial CSV contains meetings from February 28, 2023 through June 26, 2024.
             </p>
-
-            <p>
-                This project explores the use of Python and
-                web scraping techniques to automate the
-                collection of public agenda information
-                from the Central Bank of Brazil.
-            </p>
-
-        </section>
-
-        <section class="project-section">
-
-            <h2 class="section-title">Business Challenge</h2>
-
-            <p>
-                Transform publicly available information
-                into accessible data through an automated
-                collection process, reducing the need for
-                repetitive manual work.
-            </p>
-
-        </section>
-
-        <section class="project-section">
-
-            <h2 class="section-title">Project Workflow</h2>
-
-            <div class="scraping-workflow">
-
-                <div class="workflow-step">
-                    <span>01</span>
-                    <h3>Data Source</h3>
-                    <p>Public government website</p>
-                </div>
-
-                <div class="workflow-arrow">→</div>
-
-                <div class="workflow-step">
-                    <span>02</span>
-                    <h3>Extraction</h3>
-                    <p>Python web scraping</p>
-                </div>
-
-                <div class="workflow-arrow">→</div>
-
-                <div class="workflow-step">
-                    <span>03</span>
-                    <h3>Processing</h3>
-                    <p>Collected information</p>
-                </div>
-
-                <div class="workflow-arrow">→</div>
-
-                <div class="workflow-step">
-                    <span>04</span>
-                    <h3>Output</h3>
-                    <p>Accessible data</p>
-                </div>
-
+            <div class="info-grid">
+                <div class="info-card"><h3>608</h3><p>Meetings exported to the partial CSV</p></div>
+                <div class="info-card"><h3>242</h3><p>Collected agendas containing the Portuguese word for meeting</p></div>
+                <div class="info-card"><h3>8</h3><p>Columns per meeting</p></div>
+                <div class="info-card"><h3>5</h3><p>Agendas awaiting extraction</p></div>
             </div>
-
+            <aside class="scraper-note" aria-labelledby="parcial-titulo">
+                <h3 id="parcial-titulo">Partial extraction with cached progress</h3>
+                <p>
+                    Cached extraction results cover 237 of the 242 collected agendas. One batch of five texts failed with a Gemini 503 error, recorded in <code>pendencias.json</code>. The pending dates are February 7, 8, 9, 19 and 20, 2024. Running the pipeline again with the same configuration reuses cached results and retries the remaining texts.
+                </p>
+            </aside>
+            <p class="scraper-caption">
+                Snapshot of local files reviewed on <time datetime="2026-11-30">November 30, 2026</time>. These figures describe that run and do not update automatically on this page.
+            </p>
         </section>
 
-        <section class="project-section">
+        <section class="project-section" aria-labelledby="desafio-titulo">
+            <h2 class="section-title" id="desafio-titulo">The challenge</h2>
+            <p>
+                A daily agenda can contain several appointments in one text, with times, locations and institutions in different formats. The goal is to separate meetings into structured records for querying and analysis without manually transcribing each agenda.
+            </p>
+            <p>
+                The revised version combines BCB API collection with structured AI extraction, batch processing and local persistence. Collection filters descriptions containing the Portuguese word “reunião” (meeting); other appointment types are outside the extraction prompt's scope.
+            </p>
+        </section>
 
-            <h2 class="section-title">Technical Skills</h2>
+        <section class="project-section" aria-labelledby="pipeline-titulo">
+            <h2 class="section-title" id="pipeline-titulo">How the pipeline works</h2>
+            <ol class="scraper-pipeline">
+                <li>
+                    <h3>Monthly collection</h3>
+                    <p>Requests queries the BCB API in monthly intervals. The official is identified by name, and records are filtered by date range, role and the presence of the word “reunião”.</p>
+                </li>
+                <li>
+                    <h3>Text preparation</h3>
+                    <p>HTMLParser preserves block breaks while removing markup and invisible characters. Duplicate records are filtered by date, role and text.</p>
+                </li>
+                <li>
+                    <h3>Gemini extraction</h3>
+                    <p>Texts are submitted with a JSON schema. The default configuration uses five agendas per request and up to two concurrent requests, controlled by an Asyncio semaphore.</p>
+                </li>
+                <li>
+                    <h3>Validation and export</h3>
+                    <p>Pydantic validates the response structure. The code checks batch IDs and exports one row per meeting to a UTF-8 CSV with a byte order mark (BOM).</p>
+                </li>
+            </ol>
+        </section>
 
+        <section class="project-section" aria-labelledby="engenharia-titulo">
+            <h2 class="section-title" id="engenharia-titulo">Engineering decisions</h2>
             <div class="projects-grid">
-
                 <article class="project-card">
-
-                    <span class="category">Development</span>
-
-                    <h3>Python Programming</h3>
-
-                    <p>
-                        Development of custom solutions for
-                        automated data collection.
-                    </p>
-
+                    <h3>Two-stage caching</h3>
+                    <p>BCB responses and Gemini extraction results are stored separately. Extraction keys use SHA-256 over the model, prompt and text, allowing reuse when those inputs remain unchanged.</p>
                 </article>
-
                 <article class="project-card">
-
-                    <span class="category">Automation</span>
-
-                    <h3>Web Scraping</h3>
-
-                    <p>
-                        Extraction of publicly available
-                        information from websites.
-                    </p>
-
+                    <h3>Text reuse</h3>
+                    <p>The 242 collected agendas contain 236 distinct texts. Identical texts share extraction results while each agenda retains its date and role during export.</p>
                 </article>
-
                 <article class="project-card">
-
-                    <span class="category">Data</span>
-
-                    <h3>Data Processing</h3>
-
-                    <p>
-                        Working with extracted information
-                        for further analysis and integration.
-                    </p>
-
+                    <h3>Failure handling and recovery</h3>
+                    <p>Timeouts and retries handle transient failures. Unfinished batches are recorded as pending, and the output receives the suffix <code>_parcial.csv</code> when failures are recorded.</p>
                 </article>
-
                 <article class="project-card">
-
-                    <span class="category">Engineering</span>
-
-                    <h3>Process Automation</h3>
-
-                    <p>
-                        Applying software development to
-                        reduce repetitive manual tasks.
-                    </p>
-
+                    <h3>Persistence and configuration</h3>
+                    <p>JSON and CSV outputs are written to temporary files before replacement. Command-line options configure dates, official, model, batch size, concurrency and output directory, with a collection-only mode that skips AI calls.</p>
                 </article>
-
             </div>
-
         </section>
 
-        <section class="project-section">
-
-            <h2 class="section-title">
-                How I Can Help Your Business
-            </h2>
-
+        <section class="project-section" aria-labelledby="volume-titulo">
+            <h2 class="section-title" id="volume-titulo">Exported meetings by month</h2>
             <p>
-                Similar automation solutions can be adapted
-                to different business requirements, including
-                market research, public data collection,
-                product monitoring and reporting workflows.
+                The 608 rows in the partial CSV grouped by meeting date. February 2023 starts on the 28th, June 2024 ends on the 26th, and February 2024 still has five pending agendas.
             </p>
-
-            <div class="tags">
-                <span>Custom Python Scripts</span>
-                <span>Web Data Collection</span>
-                <span>Workflow Automation</span>
-                <span>Data Integration</span>
-                <span>Market Research</span>
-            </div>
-
+            <figure class="scraper-chart">
+                <div class="scraper-bars" role="list" aria-label="Number of meetings per month in the partial CSV">
+                    <div class="scraper-bar-row" role="listitem"><span>Feb/2023</span><span class="scraper-bar" style="--count: 6" aria-hidden="true"></span><strong>6</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Mar/2023</span><span class="scraper-bar" style="--count: 50" aria-hidden="true"></span><strong>50</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Apr/2023</span><span class="scraper-bar" style="--count: 41" aria-hidden="true"></span><strong>41</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>May/2023</span><span class="scraper-bar" style="--count: 51" aria-hidden="true"></span><strong>51</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Jun/2023</span><span class="scraper-bar" style="--count: 33" aria-hidden="true"></span><strong>33</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Jul/2023</span><span class="scraper-bar" style="--count: 6" aria-hidden="true"></span><strong>6</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Aug/2023</span><span class="scraper-bar" style="--count: 57" aria-hidden="true"></span><strong>57</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Sep/2023</span><span class="scraper-bar" style="--count: 28" aria-hidden="true"></span><strong>28</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Oct/2023</span><span class="scraper-bar" style="--count: 48" aria-hidden="true"></span><strong>48</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Nov/2023</span><span class="scraper-bar" style="--count: 57" aria-hidden="true"></span><strong>57</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Dec/2023</span><span class="scraper-bar" style="--count: 44" aria-hidden="true"></span><strong>44</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Jan/2024</span><span class="scraper-bar" style="--count: 13" aria-hidden="true"></span><strong>13</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Feb/2024</span><span class="scraper-bar" style="--count: 27" aria-hidden="true"></span><strong>27</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Mar/2024</span><span class="scraper-bar" style="--count: 40" aria-hidden="true"></span><strong>40</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Apr/2024</span><span class="scraper-bar" style="--count: 57" aria-hidden="true"></span><strong>57</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>May/2024</span><span class="scraper-bar" style="--count: 31" aria-hidden="true"></span><strong>31</strong></div>
+                    <div class="scraper-bar-row" role="listitem"><span>Jun/2024</span><span class="scraper-bar" style="--count: 19" aria-hidden="true"></span><strong>19</strong></div>
+                </div>
+                <figcaption class="scraper-caption">Monthly export volume. These counts do not represent all of the official's appointments.</figcaption>
+            </figure>
         </section>
 
-        <section class="project-section">
-
-            <h2 class="section-title">Source Code</h2>
-
+        <section class="project-section" aria-labelledby="qualidade-titulo">
+            <h2 class="section-title" id="qualidade-titulo">CSV quality checks</h2>
             <p>
-                Explore the project repository on GitHub.
+                All 608 rows match the export of cached extraction results, with no exact duplicate rows. Every row has a date, role and valid start and end times, with the end later than the start. Two start times use a single hour digit: <code>9:30</code> and <code>8:00</code>.
             </p>
+            <div class="scraper-table-scroll" role="region" aria-label="CSV fields and missing values" tabindex="0">
+                <table class="scraper-table">
+                    <caption>Exported fields and missing values across 608 meetings</caption>
+                    <thead><tr><th scope="col">CSV field</th><th scope="col">Description</th><th scope="col">Empty values</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><code>horario_inicio</code></th><td>Start time</td><td>0</td></tr>
+                        <tr><th scope="row"><code>horario_termino</code></th><td>End time</td><td>0</td></tr>
+                        <tr><th scope="row"><code>data</code></th><td>Date in day_month_year format</td><td>0</td></tr>
+                        <tr><th scope="row"><code>cargo</code></th><td>Official's role: President</td><td>0</td></tr>
+                        <tr><th scope="row"><code>assunto</code></th><td>Meeting description or subject</td><td>5</td></tr>
+                        <tr><th scope="row"><code>local</code></th><td>Reported location</td><td>9</td></tr>
+                        <tr><th scope="row"><code>orgao</code></th><td>Public body identified during extraction</td><td>340</td></tr>
+                        <tr><th scope="row"><code>entidade</code></th><td>Entity identified during extraction</td><td>169</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <aside class="scraper-note">
+                <h3>Structural validation and content review</h3>
+                <p>
+                    Validation checks types, fields and batch IDs; it does not establish the accuracy of each extraction. The prompt requests empty values for information that is not explicit. The five empty subjects and other missing fields need comparison with the original agendas before analyses that depend on them. These checks cover structure and consistency with the cache, rather than a semantic audit of every meeting.
+                </p>
+            </aside>
+        </section>
 
+        <section class="project-section" aria-labelledby="aprendizados-titulo">
+            <h2 class="section-title" id="aprendizados-titulo">Applications and next steps</h2>
+            <p>
+                The project demonstrates public API integration, text preparation, LLM extraction, controlled concurrency and processing recovery. The tabular output can support meeting queries and analysis, accounting for partial coverage and fields that still need review.
+            </p>
+            <p>
+                Next steps are to complete the pending batch, review empty subjects, standardize dates and times and compare a sample of extractions with the original texts to evaluate content quality beyond schema validation.
+            </p>
             <div class="buttons">
-
-                <a
-                    href="https://github.com/joaocabeca2/agenda-presidente-banco-central-webscrapping"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn">
-
-                    View GitHub Repository ↗
-
-                </a>
-
-                <a href="../index.html#projetos"
-                    class="btn secondary">
-
-                    Back to projects
-
-                </a>
-
+                <a href="https://github.com/joaocabeca2/agenda-presidente-banco-central-webscrapping"
+                   target="_blank" rel="noopener noreferrer" class="btn">Explore repository</a>
+                <a href="../index.html#projetos" class="btn secondary">Other projects</a>
             </div>
-
         </section>
-
     </main>
 
+    <section class="container project-cta" aria-label="Discuss a project">
+        <h2>Have a similar project?</h2>
+        <p>Tell me about your data source, the output you need and your deadline.</p>
+        <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer" class="btn">Discuss your project on Upwork</a>
+    </section>
+
     <footer>
+        <p>Email: joaopedro.df12@gmail.com</p>
+        <nav class="footer-links" aria-label="Professional profiles and contact">
+            <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://www.linkedin.com/in/joaopedrofp" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/joaocabeca2" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://wa.me/5561991600216" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
         <p>© <span id="year"></span> John Pedro.</p>
     </footer>
-
     <script src="../js/script.js"></script>
-
 </body>
-
 </html>

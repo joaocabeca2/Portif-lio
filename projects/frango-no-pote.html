@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frango no Pote | Portfólio John Pedro</title>
+    <meta name="description" content="Power BI sales dashboard for a fictional food service business, with revenue, gross margin, product and regional analysis.">
+    <title>Sales Dashboard | John Pedro</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -13,10 +14,10 @@
             <a href="../index.html" class="logo">JP.dev</a>
 
             <div class="nav-links">
-                <a href="../index.html#inicio">Início</a>
-                <a href="../index.html#sobre">Sobre</a>
-                <a href="../index.html#projetos">Projetos</a>
-                <a href="../index.html#contato">Contato</a>
+                <a href="../index.html#inicio">Home</a>
+                <a href="../index.html#sobre">About</a>
+                <a href="../index.html#projetos">Projects</a>
+                <a href="../index.html#contato">Contact</a>
             </div>
         </nav>
     </header>
@@ -24,13 +25,12 @@
     <main class="container project-page">
 
         <section class="project-hero">
-            <a href="../index.html#projetos" class="back-link">← Voltar aos projetos</a>
+            <a href="../index.html#projetos" class="back-link">Back to projects</a>
 
             <span class="category">Business Intelligence</span>
-            <h1>Dashboard Comercial — Frango no Pote</h1>
+            <h1>Sales Dashboard: Frango no Pote</h1>
             <p class="project-intro">
-                Case técnico de análise de desempenho comercial desenvolvido em Power BI,
-                com foco em faturamento, ticket médio, margem bruta, curva ABC e evolução das vendas.
+                A Power BI sales analysis case study covering revenue, average order value, gross margin, ABC product analysis and sales trends.
             </p>
 
             <div class="tags">
@@ -42,49 +42,46 @@
         </section>
 
         <section class="project-section">
-            <h2 class="section-title">Visão geral</h2>
+            <h2 class="section-title">Overview</h2>
             <p>
-                Este projeto foi desenvolvido para analisar o desempenho comercial de uma rede fictícia
-                do setor alimentício, considerando indicadores estratégicos e operacionais.
-                O dashboard permite acompanhar os principais números do negócio e identificar padrões de desempenho
-                por período, região e produto.
+                This project analyzes the commercial performance of a fictional food service chain using strategic and operational metrics. The dashboard tracks key figures and performance patterns by period, region and product.
             </p>
         </section>
 
         <section class="project-section">
-            <h2 class="section-title">Indicadores analisados</h2>
+            <h2 class="section-title">Metrics in the sample dataset</h2>
             <div class="info-grid">
                 <div class="info-card">
-                    <h3>R$ 33,00 Mi</h3>
-                    <p>Faturamento total</p>
+                    <h3>BRL 33.00M</h3>
+                    <p>Total revenue</p>
                 </div>
 
                 <div class="info-card">
-                    <h3>R$ 10,56 Mi</h3>
-                    <p>CMV estimado</p>
+                    <h3>BRL 10.56M</h3>
+                    <p>Estimated cost of goods sold</p>
                 </div>
 
                 <div class="info-card">
-                    <h3>R$ 22,44 Mi</h3>
-                    <p>Lucro bruto estimado</p>
+                    <h3>BRL 22.44M</h3>
+                    <p>Estimated gross profit</p>
                 </div>
 
                 <div class="info-card">
-                    <h3>68,00%</h3>
-                    <p>Margem bruta estimada</p>
+                    <h3>68.00%</h3>
+                    <p>Estimated gross margin</p>
                 </div>
             </div>
         </section>
 
         <section class="project-section">
-            <h2 class="section-title">Dashboard interativo</h2>
+            <h2 class="section-title">Interactive dashboard</h2>
             <p>
-                Abaixo, o relatório pode ser explorado diretamente no navegador:
+                Explore the report below. The embedded Power BI report is in Portuguese; amounts are in Brazilian reais (BRL).
             </p>
 
             <div class="dashboard-wrapper">
                 <iframe
-                    title="Dashboard Comercial Frango no Pote"
+                    title="Frango no Pote sales dashboard, in Portuguese"
                     src="https://app.powerbi.com/view?r=eyJrIjoiZjNjMzc4YTctNmVmMC00YzEwLWE0MGQtMmYxNjk0MzlmNDNlIiwidCI6ImVjMzU5YmExLTYzMGItNGQyYi1iODMzLWM4ZTZkNDhmODA1OSJ9"
                     frameborder="0"
                     allowfullscreen="true">
@@ -93,25 +90,37 @@
         </section>
 
         <section class="project-section">
-            <h2 class="section-title">Sobre o desenvolvimento</h2>
+            <h2 class="section-title">Development approach</h2>
             <p>
-                O dashboard foi estruturado com foco em clareza visual, leitura executiva e apoio à tomada de decisão.
-                Foram utilizadas transformações de dados, modelagem e medidas em DAX para consolidar os indicadores
-                e construir análises comparativas.
+                The dashboard was designed for clear executive reporting and decision support. Data transformations, modeling and DAX measures consolidate business metrics and enable comparative analysis.
             </p>
 
             <ul class="project-list">
-                <li>Modelagem e tratamento de dados para análise comercial.</li>
-                <li>Criação de KPIs executivos para visão gerencial.</li>
-                <li>Análise temporal do faturamento e variação mensal.</li>
-                <li>Análise por produto, região e participação relativa.</li>
-                <li>Construção de painel interativo e navegável.</li>
+                <li>Data modeling and preparation for sales analysis.</li>
+                <li>Executive KPIs for management reporting.</li>
+                <li>Revenue trends and month-over-month changes.</li>
+                <li>Product, region and contribution analysis.</li>
+                <li>Interactive report design and navigation.</li>
             </ul>
         </section>
 
     </main>
 
+    <section class="container project-cta" aria-label="Discuss a project">
+        <h2>Have a similar project?</h2>
+        <p>Tell me about your data source, the output you need and your deadline.</p>
+        <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer" class="btn">Discuss your project on Upwork</a>
+    </section>
+
+
     <footer>
+        <p>Email: joaopedro.df12@gmail.com</p>
+        <nav class="footer-links" aria-label="Professional profiles and contact">
+            <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://www.linkedin.com/in/joaopedrofp" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/joaocabeca2" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://wa.me/5561991600216" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
         <p>© <span id="year"></span> John Pedro.</p>
     </footer>
 

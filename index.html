@@ -1,248 +1,160 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>John Pedro | Portfólio</title>
-
+    <meta name="description" content="John Pedro's portfolio: Python automation, web scraping, Power BI dashboards and AI document search. Explore project results and discuss your project on Upwork.">
+    <title>John Pedro | Python Automation &amp; Data Developer</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header>
-        <nav class="container">
+        <nav class="container" aria-label="Main navigation">
             <a href="#inicio" class="logo">JP.dev</a>
-
             <div class="nav-links">
-                <a href="#inicio">Início</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#projetos">Projetos</a>
-                <a href="#contato">Contato</a>
+                <a href="#servicos">Services</a>
+                <a href="#projetos">Projects</a>
+                <a href="#sobre">About</a>
+                <a href="#contato">Contact</a>
             </div>
         </nav>
     </header>
-
-    <main class="container">
-
+    <main class="container" id="main-content">
         <section id="inicio" class="hero">
-            <span class="highlight">Olá, eu sou</span>
-
+            <span class="highlight">Hi, I'm</span>
             <h1>John Pedro.</h1>
-
-            <h2>Data & AI Developer</h2>
-
-            <p>
-                Transformando dados em soluções através
-                de programação, análise e inteligência artificial.
-            </p>
-
+            <h2>Python Automation &amp; Data Developer</h2>
+            <p>I turn public web data, business files and documents into structured datasets,
+                repeatable workflows and dashboards you can use.</p>
             <div class="buttons">
-                <a href="#projetos" class="btn">
-                    Explorar projetos
-                </a>
+                <a href="#contato" class="btn">Contact me</a>
+                <a href="#projetos" class="btn secondary">Explore my work</a>
+            </div>
+            <p class="hero-detail">Python · Web scraping · Power BI · Document search</p>
+        </section>
 
-                <a href="https://github.com/joaocabeca2"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn secondary">
-                    GitHub
-                </a>
+        <section id="servicos" aria-labelledby="services-title">
+            <h2 class="section-title" id="services-title">What I can build for you</h2>
+            <p>Start with a specific data source and a clear output. These services draw on the projects below.</p>
+            <div class="projects-grid services-grid">
+                <article class="project-card">
+                    <h3>Web scraping &amp; API data collection</h3>
+                    <p>Collect public web or API data and organize it into structured records for analysis and reporting.</p>
+                    <p class="service-deliverable"><strong>Deliverables:</strong> Python collection script, CSV or JSON output, field definitions and run instructions.</p>
+                    <a href="projects/central-bank-scraper.html" class="text-link">See the agenda extraction case</a>
+                </article>
+                <article class="project-card">
+                    <h3>Python automation &amp; data preparation</h3>
+                    <p>Replace repetitive file processing with a workflow for cleaning, merging and preparing data.</p>
+                    <p class="service-deliverable"><strong>Deliverables:</strong> Python workflow, processed files, validation checks and setup instructions.</p>
+                    <a href="projects/central-bank-scraper.html#pipeline-titulo" class="text-link">See a processing workflow</a>
+                </article>
+                <article class="project-card">
+                    <h3>Power BI dashboards</h3>
+                    <p>Turn business data into an interactive report with clear KPIs, comparisons and filters.</p>
+                    <p class="service-deliverable"><strong>Deliverables:</strong> Power BI report, data transformations, DAX measures and metric definitions.</p>
+                    <a href="projects/frango-no-pote.html" class="text-link">Explore the sales dashboard</a>
+                </article>
+                <article class="project-card">
+                    <h3>AI document search</h3>
+                    <p>Find relevant passages in PDF collections using semantic search, keyword retrieval and LLM integration.</p>
+                    <p class="service-deliverable"><strong>Deliverables:</strong> Retrieval pipeline, document index and a documented query workflow.</p>
+                    <a href="projects/semantic-search.html" class="text-link">See the public search implementation</a>
+                </article>
             </div>
         </section>
 
-        <section id="sobre">
-            <h2 class="section-title">Sobre mim</h2>
-
-            <p>
-                Sou estudante de Ciência da Computação na
-                Universidade de Brasília (UnB), com experiência
-                em desenvolvimento Python, automação, análise
-                de dados e inteligência artificial.
-            </p>
-
-            <p>
-                Minha trajetória inclui experiências no TCU,
-                FNDE, INSS e projetos de pesquisa em
-                telecomunicações na UnB.
-            </p>
-        </section>
-
-        <section id="projetos">
-            <h2 class="section-title">Projetos em destaque</h2>
-
+        <section id="projetos" aria-labelledby="projects-title">
+            <h2 class="section-title" id="projects-title">Selected work</h2>
+            <p>Public implementations, analytical case studies and professional research experience.</p>
             <div class="projects-grid">
-
+                <a href="projects/central-bank-scraper.html" class="project-link">
+                    <article class="project-card">
+                        <span class="category">Data Engineering | AI Automation</span>
+                        <h3>Central Bank Agenda Scraper</h3>
+                        <p>Python API collection and structured Gemini extraction with caching, validation and recovery after failed batches.</p>
+                        <p class="project-proof">608 exported meetings · 8 fields · Partial dataset</p>
+                        <div class="tags"><span>Python</span><span>Gemini</span><span>Pydantic</span><span>Asyncio</span></div>
+                        <p class="project-access">View case study</p>
+                    </article>
+                </a>
                 <a href="projects/frango-no-pote.html" class="project-link">
                     <article class="project-card">
                         <span class="category">Business Intelligence</span>
-                        <h3>Dashboard Comercial</h3>
-                        <p>
-                            Análise de desempenho comercial,
-                            indicadores financeiros, ticket médio
-                            e curva ABC de produtos.
-                        </p>
-                        <div class="tags">
-                            <span>Power BI</span>
-                            <span>DAX</span>
-                            <span>Excel</span>
-                        </div>
+                        <h3>Sales Performance Dashboard</h3>
+                        <p>Revenue, gross margin, average order value and ABC product analysis for a fictional food service chain.</p>
+                        <p class="project-proof">Interactive Power BI report · Sample business data</p>
+                        <div class="tags"><span>Power BI</span><span>DAX</span><span>Excel</span><span>Power Query</span></div>
+                        <p class="project-access">Explore the dashboard</p>
                     </article>
                 </a>
-
-               <a href="projects/fraud-detection.html" class="project-link">
-
-                    <article class="project-card">
-
-                        <span class="category">
-                            Data Science | Machine Learning
-                        </span>
-
-                        <h3>Financial Fraud Detection</h3>
-
-                        <p>
-                            Machine learning project focused on detecting
-                            potentially fraudulent financial transactions
-                            using over 523,000 historical records,
-                            feature engineering and temporal validation.
-                        </p>
-
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Pandas</span>
-                            <span>Scikit-learn</span>
-                            <span>Random Forest</span>
-                        </div>
-
-                        <p class="project-access">
-                            View case study →
-                        </p>
-
-                    </article>
-
-                </a>
-
-                <a href="projects/sharc.html" class="project-link">
-
-                    <article class="project-card">
-
-                        <span class="category">
-                            Pesquisa e Desenvolvimento | UnB / Anatel
-                        </span>
-
-                        <h3>SHARC</h3>
-
-                        <p>
-                            Desenvolvimento científico aplicado à coexistência
-                            entre sistemas IMT e Wi-Fi, envolvendo simulação
-                            computacional, modelagem matemática e análise de dados.
-                        </p>
-
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>NumPy</span>
-                            <span>SciPy</span>
-                            <span>Plotly</span>
-                        </div>
-
-                        <p class="project-access">
-                            🔒 Projeto confidencial · Conhecer projeto →
-                        </p>
-
-                    </article>
-
-                </a>
-
                 <a href="projects/semantic-search.html" class="project-link">
-
                     <article class="project-card">
-
-                        <span class="category">
-                            Artificial Intelligence | NLP | RAG
-                        </span>
-
-                        <h3>Hybrid Search Engine for PDF Documents</h3>
-
-                        <p>
-                            AI-powered document retrieval combining
-                            vector embeddings, full-text search,
-                            relevance reranking and LLM-assisted
-                            document analysis.
-                        </p>
-
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>LangChain</span>
-                            <span>LanceDB</span>
-                            <span>Gemini</span>
-                            <span>Sentence Transformers</span>
-                            <span>RAG</span>
-                        </div>
-
-                        <p class="project-access">
-                            View case study →
-                        </p>
-
+                        <span class="category">Artificial Intelligence | Professional Experience</span>
+                        <h3>Hybrid Search for PDF Documents</h3>
+                        <p>Semantic and full-text retrieval with reranking and LLM-assisted analysis, based on my professional experience at TCU.</p>
+                        <p class="project-proof">Independent public implementation · Institutional work kept confidential</p>
+                        <div class="tags"><span>Python</span><span>LangChain</span><span>LanceDB</span><span>Gemini</span><span>RAG</span></div>
+                        <p class="project-access">View case study</p>
                     </article>
-
                 </a>
-
-                <a href="projects/central-bank-scraper.html"
-                class="project-link">
-
+                <a href="projects/fraud-detection.html" class="project-link">
                     <article class="project-card">
-
-                        <span class="category">
-                            Web Scraping | Automation
-                        </span>
-
-                        <h3>Central Bank Agenda Scraper</h3>
-
-                        <p>
-                            Python automation project for extracting
-                            publicly available agenda information
-                            from the Central Bank of Brazil.
-                        </p>
-
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Web Scraping</span>
-                            <span>Data Extraction</span>
-                            <span>Automation</span>
-                        </div>
-
-                        <p class="project-access">
-                            View project →
-                        </p>
-
+                        <span class="category">Data Science | Machine Learning</span>
+                        <h3>Financial Fraud Detection</h3>
+                        <p>Transaction classification with feature engineering, model comparison, threshold selection and temporal validation.</p>
+                        <p class="project-proof">523,525 historical transactions · Interactive threshold analysis</p>
+                        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Random Forest</span></div>
+                        <p class="project-access">View case study</p>
                     </article>
-
                 </a>
-
+                <a href="projects/sharc.html" class="project-link">
+                    <article class="project-card">
+                        <span class="category">Research &amp; Development | UnB / Anatel</span>
+                        <h3>SHARC Wireless System Simulation</h3>
+                        <p>Scientific Python development, computational modeling and data analysis for IMT and Wi-Fi coexistence research.</p>
+                        <p class="project-proof">Professional research experience · Descriptive overview</p>
+                        <div class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>Plotly</span></div>
+                        <p class="project-access">Read the project overview</p>
+                    </article>
+                </a>
             </div>
         </section>
 
-        <section id="contato">
-            <h2 class="section-title">Contato</h2>
-
-            <p>
-                Interessado em oportunidades e projetos
-                nas áreas de dados, IA e desenvolvimento.
-            </p>
-
-            <a href="https://github.com/joaocabeca2"
-               target="_blank" rel="noopener noreferrer"
-               class="btn">
-                Meu GitHub
-            </a>
+        <section id="sobre" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title">About me</h2>
+            <p>I'm a Computer Science student at the University of Brasília (UnB), with experience
+                in Python development, automation, data analysis and artificial intelligence.</p>
+            <p>My background includes experience at Brazilian public institutions TCU, FNDE and INSS,
+                as well as telecommunications research at UnB. My work connects software development
+                with the practical tasks of collecting, processing and analyzing data.</p>
+            <a href="https://github.com/joaocabeca2" target="_blank" rel="noopener noreferrer" class="text-link">Explore my code on GitHub</a>
         </section>
 
+        <section id="contato" aria-labelledby="contact-title">
+            <h2 class="section-title" id="contact-title">Let's discuss your project</h2>
+            <p>Need a data collection script, a repeatable Python workflow or a dashboard?
+                Send me your source website or a sample file, the output you need and your deadline.
+                We can use those details to define the scope and milestones.</p>
+            <div class="buttons">
+                <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer" class="btn">Contact me on Upwork</a>
+                <a href="https://www.linkedin.com/in/joaopedrofp" target="_blank" rel="noopener noreferrer" class="btn secondary">LinkedIn</a>
+                <a href="https://github.com/joaocabeca2" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
+                <a href="https://wa.me/5561991600216" target="_blank" rel="noopener noreferrer" class="btn secondary">WhatsApp</a>
+            </div>
+        </section>
     </main>
-
     <footer>
+        <p>Email: joaopedro.df12@gmail.com</p>
+        <nav class="footer-links" aria-label="Professional profiles and contact">
+            <a href="https://www.upwork.com/freelancers/~0112f43cf31e05de7f" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://www.linkedin.com/in/joaopedrofp" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/joaocabeca2" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://wa.me/5561991600216" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
         <p>© <span id="year"></span> John Pedro.</p>
     </footer>
-
     <script src="js/script.js"></script>
 </body>
 </html>

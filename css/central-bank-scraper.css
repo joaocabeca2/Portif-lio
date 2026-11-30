@@ -1,0 +1,140 @@
+.scraper-page .category,
+.scraper-page .tags span {
+    font-size: 0.875rem;
+}
+
+.scraper-page code {
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 0.95em;
+}
+
+.scraper-note {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+}
+
+.scraper-note h3 {
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+.scraper-note p {
+    margin-bottom: 0;
+}
+
+.scraper-caption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+.scraper-pipeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-left: 24px;
+}
+
+.scraper-pipeline li {
+    padding: 10px 12px;
+}
+
+.scraper-pipeline li::marker {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.scraper-chart,
+.scraper-table-scroll {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.scraper-bars {
+    display: grid;
+    gap: 8px;
+}
+
+.scraper-bar-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 16px;
+}
+
+.scraper-bar-row strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.scraper-bar {
+    height: 12px;
+    width: calc(var(--count) / 57 * 100%);
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+.scraper-table-scroll {
+    overflow-x: auto;
+}
+
+.scraper-table {
+    width: 100%;
+    min-width: 540px;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.scraper-table caption {
+    text-align: left;
+    color: var(--muted);
+    padding-bottom: 16px;
+}
+
+.scraper-table th,
+.scraper-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.scraper-table tbody th {
+    font-weight: normal;
+}
+
+.scraper-table td:last-child,
+.scraper-table thead th:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.scraper-page a:focus-visible,
+.scraper-table-scroll:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .scraper-pipeline {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .scraper-note,
+    .scraper-chart,
+    .scraper-table-scroll {
+        padding: 16px;
+    }
+
+    .scraper-bar-row {
+        grid-template-columns: 80px minmax(0, 1fr) 26px;
+        gap: 10px;
+        font-size: 0.875rem;
+    }
+}
